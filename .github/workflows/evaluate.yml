@@ -24,7 +24,7 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       # Lets a run continue where yesterday's stopped.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: eval/.progress
           key: eval-progress-${{ github.run_id }}-${{ github.run_attempt }}
