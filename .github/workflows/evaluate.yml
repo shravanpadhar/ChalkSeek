@@ -1,0 +1,44 @@
+name: Evaluate
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: What to measure
+        type: choice
+        options: [retrieval, answers, hindi]
+permissions: { contents: read }
+concurrency: { group: evaluate }
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # Lets a run continue where yesterday's stopped.
+      - uses: actions/cache@v4
+        with:
+          path: eval/.progress
+          key: eval-progress-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: eval-progress-
+      - if: inputs.run == 'retrieval'
+        run: npm run eval:retrieval
+      - if: inputs.run == 'answers'
+        run: npm run eval:answers
+      - if: inputs.run == 'hindi'
+        run: npm run eval:retrieval -- --questions eval/questions.hi.jsonl --out hindi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ inputs.run }}
+          path: |
+            data/results/*.json
+            eval/out/*
