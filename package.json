@@ -1,0 +1,48 @@
+{
+  "name": "chalkseek",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "fixture": "tsx --conditions=react-server tests/fixtures/make.ts",
+    "dev:fixture": "tsx --conditions=react-server scripts/dev-fixture.ts",
+    "check:index": "tsx --conditions=react-server scripts/check-index.ts",
+    "check:providers": "tsx --env-file-if-exists=.env.local --conditions=react-server scripts/check-providers.ts",
+    "eval:retrieval": "tsx --env-file-if-exists=.env.local --conditions=react-server eval/run-retrieval.ts",
+    "eval:answers": "tsx --env-file-if-exists=.env.local --conditions=react-server eval/run-answers.ts",
+    "build:demo": "tsx --env-file-if-exists=.env.local --conditions=react-server scripts/build-demo.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bin binary
+data/index/*.json -text
+eval/baseline/*.json -text
